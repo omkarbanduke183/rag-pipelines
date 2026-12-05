@@ -2,8 +2,8 @@ import "dotenv/config";
 import { createHash } from "node:crypto";
 import { QdrantClient } from "@qdrant/js-client-rest";
 
-const collectionName = "tech-people";
 const vectorSize = 1536;
+const collectionName = process.env.QDRANT_COLLECTION || "tech-people";
 
 let qdrant;
 

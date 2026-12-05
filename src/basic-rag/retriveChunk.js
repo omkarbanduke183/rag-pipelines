@@ -1,6 +1,8 @@
 import "dotenv/config";
 import { QdrantClient } from "@qdrant/js-client-rest";
 
+const collectionName = process.env.QDRANT_COLLECTION || "tech-people";
+const vectorSize = 1536;
 let qdrant;
 
 function getQdrantClient() {
@@ -18,12 +20,28 @@ function getQdrantClient() {
 
   return qdrant;
 }
-export async function retriveChunks(embedding) {
-  const result = await getQdrantClient().query("tech-people", {
-    query: embedding,
-    with_payload: true,
-    limit: 3,
-  });
 
-  return result;
+export async function retrieveChunks(embedding, { limit = 3 } = {}) {
+  if (!Array.isArray(embedding) || embedding.length !== vectorSize) {
+    throw new TypeError(`Embedding must contain exactly ${vectorSize} values.`);
+  }
+  if (!Number.isInteger(limit) || limit <= 0 || limit > 100) {
+    throw new RangeError("limit must be an integer between 1 and 100.");
+  }
+
+  try {
+    return await getQdrantClient().query(collectionName, {
+      query: embedding,
+      with_payload: true,
+      limit,
+    });
+  } catch (error) {
+    throw new Error(
+      `Failed to retrieve chunks from Qdrant collection "${collectionName}": ${error.message}`,
+      { cause: error }
+    );
+  }
 }
+
+// Backward-compatible export for existing imports.
+export const retriveChunks = retrieveChunks;
