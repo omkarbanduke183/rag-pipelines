@@ -1,0 +1,22 @@
+{
+  "name": "rag-pipelines",
+  "version": "1.0.0",
+  "description": "Learning RAG",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/indexing.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "omkar banduke",
+  "license": "ISC",
+  "dependencies": {
+    "@qdrant/js-client-rest": "^1.18.0",
+    "dotenv": "^18.0.10",
+    "openai": "^6.49.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15"
+  }
+}
